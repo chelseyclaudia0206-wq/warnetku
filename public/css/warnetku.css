@@ -1,0 +1,437 @@
+/* ==========================================
+   WAR NET KU - MIDNIGHT BLUE THEME
+   CSS utama untuk seluruh halaman website
+   ========================================== */
+
+
+/* ==========================================
+   1. PALET WARNA
+   ========================================== */
+
+:root {
+    --background: #0B1120;
+    --navbar: #111C35;
+    --card: #111C35;
+    --primary: #3B82F6;
+    --primary-hover: #2563EB;
+    --accent: #60A5FA;
+    --text: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --border: #243453;
+    --danger: #EF4444;
+    --success: #22C55E;
+    --warning: #F59E0B;
+}
+
+
+/* ==========================================
+   2. TAMPILAN DASAR WEBSITE
+   ========================================== */
+
+/* Mengatur ukuran elemen agar lebih teratur */
+* {
+    box-sizing: border-box;
+}
+
+/* Mengatur warna background dan jenis tulisan */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Mengatur tampilan link */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary);
+}
+
+
+/* ==========================================
+   3. NAVBAR
+   ========================================== */
+
+/* Navigasi bagian atas website */
+.navbar {
+    background-color: var(--navbar);
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar h2 {
+    margin: 0;
+    color: var(--text);
+}
+
+/* Warna aksen pada nama WarnetKu */
+.brand-accent {
+    color: var(--accent);
+}
+
+
+/* ==========================================
+   4. KONTEN UTAMA
+   ========================================== */
+
+/* Mengatur jarak konten dari tepi halaman */
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* Kotak ucapan selamat datang */
+.welcome {
+    background: linear-gradient(
+        135deg,
+        #172554,
+        #111C35
+    );
+    color: var(--text);
+    padding: 30px;
+    border: 1px solid #284578;
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    margin-top: 0;
+}
+
+.welcome p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   5. KARTU MENU DASHBOARD
+   ========================================== */
+
+/* Mengatur posisi kartu secara otomatis */
+.menu {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+}
+
+/* Tampilan setiap kartu menu */
+.card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+/* Efek ketika kursor diarahkan ke kartu */
+.card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px rgba(59, 130, 246, 0.1);
+}
+
+.card h3 {
+    color: var(--text);
+    margin-top: 0;
+}
+
+.card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Keterangan fitur dalam pengembangan */
+.status {
+    color: var(--accent);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   6. TOMBOL
+   ========================================== */
+
+/* Tombol utama website */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    color: white;
+}
+
+/* Tombol logout */
+.btn-logout {
+    background-color: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background-color: var(--danger);
+    color: white;
+}
+
+
+/* ==========================================
+   7. FORM INPUT
+   ========================================== */
+
+/* Mengatur jarak setiap kelompok input */
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* Mengatur tulisan label */
+label {
+    display: block;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Tampilan input, pilihan, dan textarea */
+.form-control {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Efek ketika input sedang digunakan */
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+}
+
+
+/* ==========================================
+   8. PESAN NOTIFIKASI
+   ========================================== */
+
+/* Pesan kesalahan */
+.alert-danger {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #FCA5A5;
+    border: 1px solid var(--danger);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Pesan berhasil */
+.alert-success {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: #86EFAC;
+    border: 1px solid var(--success);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   9. FOOTER
+   ========================================== */
+
+.footer {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    padding: 25px;
+    margin-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* ==========================================
+   10. RESPONSIVE DESIGN
+   ========================================== */
+
+/* Menyesuaikan tampilan pada layar HP */
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .navbar h2 {
+        font-size: 18px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .welcome {
+        padding: 20px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-logout {
+        padding: 8px 12px;
+    }
+}
+
+/* ==========================================
+   11. HALAMAN LOGIN DAN REGISTRASI
+   ========================================== */
+
+/* Mengatur posisi form di tengah halaman */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(
+        135deg,
+        var(--background),
+        #172554
+    );
+}
+
+/* Kotak utama login dan registrasi */
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Nama website WarnetKu */
+.brand {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+/* Deskripsi halaman */
+.subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Judul form */
+.auth-card h2 {
+    text-align: center;
+    color: var(--text);
+}
+
+/* Mengatur input login dan registrasi */
+.auth-card .form-group input {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Efek ketika input dipilih */
+.auth-card .form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Warna tulisan placeholder */
+.auth-card input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Tombol login dan registrasi */
+.auth-card .btn {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--primary-hover);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Efek ketika kursor berada di tombol */
+.auth-card .btn:hover {
+    background-color: #1D4ED8;
+}
+
+/* Link login dan registrasi */
+.auth-card .footer {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 25px;
+    padding: 20px 0 0;
+}
+
+/* Mengatur warna link */
+.auth-card .footer a {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Menyesuaikan tampilan pada layar HP */
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px;
+    }
+
+    .brand {
+        font-size: 28px;
+    }
+}

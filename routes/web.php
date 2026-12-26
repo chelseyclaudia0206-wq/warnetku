@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,7 +21,6 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 | ROUTE REGISTRASI DAN LOGIN
 |--------------------------------------------------------------------------
-| Route ini digunakan untuk proses autentikasi pengguna.
 */
 
 // Menampilkan halaman registrasi pelanggan.
@@ -49,17 +49,18 @@ Route::post('/logout', [AuthController::class, 'logout'])
 |--------------------------------------------------------------------------
 | DASHBOARD ADMIN
 |--------------------------------------------------------------------------
-| Hanya pengguna dengan role admin yang boleh masuk.
 */
 
+// Menampilkan dashboard khusus Admin.
 Route::get('/admin/dashboard', function () {
 
-    // Memeriksa apakah pengguna yang login adalah Admin.
+    // Memastikan pengguna memiliki role admin.
     if (!auth()->user()->isAdmin()) {
         abort(403, 'Akses ditolak. Khusus Admin.');
     }
 
-    return 'Dashboard Admin WarnetKu';
+    // Memanggil DashboardController.
+    return app(DashboardController::class)->index();
 
 })->middleware('auth')->name('admin.dashboard');
 
@@ -68,16 +69,17 @@ Route::get('/admin/dashboard', function () {
 |--------------------------------------------------------------------------
 | DASHBOARD PELANGGAN
 |--------------------------------------------------------------------------
-| Hanya pengguna dengan role pelanggan yang boleh masuk.
 */
 
+// Menampilkan dashboard khusus Pelanggan.
 Route::get('/pelanggan/dashboard', function () {
 
-    // Memeriksa apakah pengguna yang login adalah Pelanggan.
+    // Memastikan pengguna memiliki role pelanggan.
     if (!auth()->user()->isPelanggan()) {
         abort(403, 'Akses ditolak. Khusus Pelanggan.');
     }
 
-    return 'Dashboard Pelanggan WarnetKu';
+    // Memanggil DashboardController.
+    return app(DashboardController::class)->index();
 
 })->middleware('auth')->name('pelanggan.dashboard');
