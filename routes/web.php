@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\BookingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -83,3 +84,25 @@ Route::get('/pelanggan/dashboard', function () {
     return app(DashboardController::class)->index();
 
 })->middleware('auth')->name('pelanggan.dashboard');
+
+
+/*
+|--------------------------------------------------------------------------
+| PEMESANAN KOMPUTER
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware('auth')->group(function () {
+
+    // Riwayat pesanan pelanggan.
+    Route::get('/booking', [BookingController::class, 'index'])
+        ->name('booking.index');
+
+    // Form pemesanan.
+    Route::get('/booking/buat', [BookingController::class, 'create'])
+        ->name('booking.create');
+
+    // Menyimpan pesanan.
+    Route::post('/booking', [BookingController::class, 'store'])
+        ->name('booking.store');
+});
