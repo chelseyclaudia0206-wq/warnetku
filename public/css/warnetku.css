@@ -435,3 +435,21 @@ label {
         font-size: 28px;
     }
 }
+
+/* ==========================================
+   MANAJEMEN KOMPUTER
+   ========================================== */
+.table-wrap { overflow-x: auto; margin-top: 20px; }
+.tabel { width: 100%; border-collapse: collapse; background: var(--card); }
+.tabel th, .tabel td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+.tabel th { color: var(--text-secondary); }
+.aksi { display: flex; gap: 8px; }
+.btn-kecil { display: inline-block; padding: 7px 12px; font-size: 13px; white-space: nowrap; cursor: pointer;
+    background: transparent; color: var(--accent); border: 1px solid var(--border); border-radius: 6px; }
+.btn-kecil:hover { border-color: var(--primary); }
+.btn-kecil.hapus { color: var(--danger); }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 13px; border: 1px solid; }
+.badge.tersedia { color: var(--success); }
+.badge.digunakan { color: var(--warning); }
+.form-card { max-width: 520px; margin: auto; }
+.form-card:hover { transform: none; }
