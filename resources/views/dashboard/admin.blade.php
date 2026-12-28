@@ -60,7 +60,7 @@
                     data komputer warnet.
                 </p>
 
-                <span class="status">Dalam pengembangan</span>
+                <a href="{{ route('computers.index') }}" class="btn-primary">Buka kelola komputer</a>
 
             </div>
 

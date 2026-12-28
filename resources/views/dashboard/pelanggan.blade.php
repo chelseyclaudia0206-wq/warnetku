@@ -60,7 +60,7 @@
                     dan ketersediaan komputer warnet.
                 </p>
 
-                <span class="status">Dalam pengembangan</span>
+                <a href="{{ route('komputer.daftar') }}" class="btn-primary">Lihat daftar komputer</a>
 
             </div>
 

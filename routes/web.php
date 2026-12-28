@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ComputerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -83,3 +84,22 @@ Route::get('/pelanggan/dashboard', function () {
     return app(DashboardController::class)->index();
 
 })->middleware('auth')->name('pelanggan.dashboard');
+
+/*
+|--------------------------------------------------------------------------
+| MANAJEMEN KOMPUTER
+|--------------------------------------------------------------------------
+*/
+
+// Daftar komputer untuk pelanggan.
+Route::get('/komputer', [ComputerController::class, 'daftar'])
+    ->name('komputer.daftar');
+
+// CRUD komputer khusus Admin.
+Route::resource('admin/computers', ComputerController::class)
+    ->names('computers')
+    ->except('show');
+
+// Mengganti status komputer.
+Route::patch('/admin/computers/{computer}/status', [ComputerController::class, 'status'])
+    ->name('computers.status');
