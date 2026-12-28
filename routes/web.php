@@ -4,15 +4,15 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ComputerController;
+use App\Http\Controllers\BookingController;
 
 /*
 |--------------------------------------------------------------------------
 | HALAMAN UTAMA
 |--------------------------------------------------------------------------
-| Ketika pengguna membuka website WarnetKu,
-| pengguna akan diarahkan ke halaman login.
 */
 
+// Mengarahkan pengguna ke halaman login.
 Route::get('/', function () {
     return redirect()->route('login');
 });
@@ -85,21 +85,54 @@ Route::get('/pelanggan/dashboard', function () {
 
 })->middleware('auth')->name('pelanggan.dashboard');
 
+
 /*
 |--------------------------------------------------------------------------
 | MANAJEMEN KOMPUTER
 |--------------------------------------------------------------------------
 */
 
-// Daftar komputer untuk pelanggan.
+// Daftar komputer untuk pengguna yang sudah login.
 Route::get('/komputer', [ComputerController::class, 'daftar'])
+    ->middleware('auth')
     ->name('komputer.daftar');
 
-// CRUD komputer khusus Admin.
-Route::resource('admin/computers', ComputerController::class)
-    ->names('computers')
-    ->except('show');
+// Route pengelolaan komputer.
+Route::middleware('auth')->group(function () {
 
-// Mengganti status komputer.
-Route::patch('/admin/computers/{computer}/status', [ComputerController::class, 'status'])
-    ->name('computers.status');
+    // CRUD komputer.
+    Route::resource('admin/computers', ComputerController::class)
+        ->names('computers')
+        ->except('show');
+
+    // Mengganti status komputer.
+    Route::patch(
+        '/admin/computers/{computer}/status',
+        [ComputerController::class, 'status']
+    )->name('computers.status');
+
+});
+
+
+/*
+|--------------------------------------------------------------------------
+| PEMESANAN KOMPUTER
+|--------------------------------------------------------------------------
+*/
+
+// Route pemesanan untuk pengguna yang sudah login.
+Route::middleware('auth')->group(function () {
+
+    // Riwayat pesanan pelanggan.
+    Route::get('/booking', [BookingController::class, 'index'])
+        ->name('booking.index');
+
+    // Menampilkan form pemesanan.
+    Route::get('/booking/buat', [BookingController::class, 'create'])
+        ->name('booking.create');
+
+    // Menyimpan pesanan pelanggan.
+    Route::post('/booking', [BookingController::class, 'store'])
+        ->name('booking.store');
+
+});
