@@ -1,4 +1,4 @@
-WarnetKu (Sistem Pemesanan dan Penyewaan Komputer Berbasis Website)
+WarnetKu (Sistem Pemesanan dan Penyewaan Komputer)
 
 Tentang Proyek:
 WarnetKu merupakan website yang dirancang untuk mempermudah pelanggan dalam melakukan pemesanan komputer serta membantu Admin mengelola data komputer dan transaksi penyewaan.
