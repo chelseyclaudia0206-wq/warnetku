@@ -60,7 +60,10 @@
                     dan ketersediaan komputer warnet.
                 </p>
 
-                <a href="{{ route('komputer.daftar') }}" class="btn-primary">Lihat daftar komputer</a>
+                <!-- Mengarahkan pelanggan ke daftar komputer -->
+                <a href="{{ route('komputer.daftar') }}" class="btn-primary">
+                    Lihat Daftar Komputer
+                </a>
 
             </div>
 
@@ -74,7 +77,10 @@
                     durasi sewa yang diinginkan.
                 </p>
 
-                <span class="status">Dalam pengembangan</span>
+                <!-- Mengarahkan pelanggan ke form booking -->
+                <a href="{{ route('booking.create') }}" class="btn-primary">
+                    Pesan Sekarang
+                </a>
 
             </div>
 
@@ -88,7 +94,10 @@
                     yang telah dilakukan.
                 </p>
 
-                <span class="status">Dalam pengembangan</span>
+                <!-- Mengarahkan pelanggan ke riwayat booking -->
+                <a href="{{ route('booking.index') }}" class="btn-primary">
+                    Lihat Pesanan
+                </a>
 
             </div>
 
@@ -98,11 +107,22 @@
                 <h3>Promo dan Diskon</h3>
 
                 <p>
-                    Melihat informasi diskon berdasarkan
+                    Nikmati potongan harga berdasarkan
                     durasi penyewaan komputer.
                 </p>
 
-                <span class="status">Dalam pengembangan</span>
+                <!-- Informasi diskon sesuai BookingController -->
+                <p>
+                    <strong style="color: var(--success);">
+                        3-4 jam: Diskon 10%
+                    </strong>
+                </p>
+
+                <p>
+                    <strong style="color: var(--success);">
+                        5-12 jam: Diskon 20%
+                    </strong>
+                </p>
 
             </div>
 

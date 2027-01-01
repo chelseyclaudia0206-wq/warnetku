@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Booking extends Model
 {
-    // Atribut yang boleh diisi melalui mass assignment
+    // Menentukan kolom yang boleh diisi secara mass assignment.
     protected $fillable = [
         'user_id',
         'computer_id',
@@ -17,17 +17,18 @@ class Booking extends Model
         'diskon',
         'total_bayar',
         'status',
+        'alasan_penolakan',
     ];
 
-    // Relasi pemesanan dengan komputer
-    // Setiap pemesanan memiliki satu komputer
+    // Relasi pemesanan dengan komputer.
+    // Satu pemesanan hanya memiliki satu komputer.
     public function computer()
     {
         return $this->belongsTo(Computer::class);
     }
 
-    // Relasi pemesanan dengan pengguna
-    // Setiap pemesanan dimiliki oleh satu pelanggan
+    // Relasi pemesanan dengan pelanggan.
+    // Satu pemesanan dimiliki oleh satu pengguna.
     public function user()
     {
         return $this->belongsTo(User::class);

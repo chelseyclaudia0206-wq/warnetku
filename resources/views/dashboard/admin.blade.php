@@ -15,18 +15,16 @@
     <!-- Navigasi bagian atas -->
     <div class="navbar">
 
+        <!-- Identitas website dan jenis pengguna -->
         <h2>Warnet<span class="brand-accent">Ku</span> | Admin</h2>
 
         <!-- Form untuk melakukan logout -->
         <form action="{{ route('logout') }}" method="POST">
-
-            <!-- Perlindungan keamanan form Laravel -->
             @csrf
 
             <button type="submit" class="btn-logout">
                 Logout
             </button>
-
         </form>
 
     </div>
@@ -46,11 +44,13 @@
 
         </div>
 
+        <!-- Judul bagian menu -->
         <h2>Menu Pengelolaan</h2>
 
+        <!-- Menampilkan seluruh menu pengelolaan -->
         <div class="menu">
 
-            <!-- Menu pengelolaan komputer -->
+            <!-- MENU 1: KELOLA KOMPUTER -->
             <div class="card">
 
                 <h3>Kelola Komputer</h3>
@@ -60,35 +60,48 @@
                     data komputer warnet.
                 </p>
 
-                <a href="{{ route('computers.index') }}" class="btn-primary">Buka kelola komputer</a>
+                <!-- Mengarahkan admin ke halaman CRUD komputer -->
+                <a href="{{ route('computers.index') }}"
+                   class="btn-primary">
+                    Buka Kelola Komputer
+                </a>
 
             </div>
 
-            <!-- Menu pengelolaan pemesanan -->
+
+            <!-- MENU 2: KELOLA PEMESANAN -->
             <div class="card">
 
                 <h3>Kelola Pemesanan</h3>
 
                 <p>
-                    Melihat, menerima, dan menolak
-                    pemesanan pelanggan.
+                    Melihat daftar pesanan pelanggan,
+                    menerima, atau menolak pemesanan komputer.
                 </p>
 
-                <span class="status">Dalam pengembangan</span>
+                <!-- Mengarahkan admin ke halaman pengelolaan pesanan -->
+                <a href="{{ route('admin.bookings.index') }}"
+                   class="btn-primary">
+                    Buka Kelola Pemesanan
+                </a>
 
             </div>
 
-            <!-- Menu riwayat transaksi -->
+
+            <!-- MENU 3: RIWAYAT TRANSAKSI -->
             <div class="card">
 
                 <h3>Riwayat Transaksi</h3>
 
                 <p>
-                    Melihat riwayat transaksi
-                    pemesanan komputer warnet.
+                    Melihat seluruh riwayat transaksi,
+                    harga sewa, diskon, dan total pembayaran pelanggan.
                 </p>
 
-                <span class="status">Dalam pengembangan</span>
+                <!-- Mengarahkan Admin ke halaman Riwayat Transaksi. -->
+                <a href="{{ route('admin.transactions.index') }}" class="btn-primary">
+                    Lihat Riwayat Transaksi
+                </a>
 
             </div>
 
@@ -98,8 +111,10 @@
 
     <!-- Bagian bawah website -->
     <footer class="footer">
+
         &copy; {{ date('Y') }} WarnetKu.
         All Rights Reserved.
+
     </footer>
 
 </body>
