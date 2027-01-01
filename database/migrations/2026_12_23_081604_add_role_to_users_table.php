@@ -1,28 +1,19 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+    // Penambahan kolom role dilakukan pada
+    // migration fix_role_column_in_users_table.
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            //
-        });
+        //
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    // Tidak ada perubahan yang perlu dibatalkan.
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            //
-        });
+        //
     }
 };
