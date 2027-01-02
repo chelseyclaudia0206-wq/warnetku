@@ -72,7 +72,7 @@
                                 value="{{ $c->id }}"
                                 @selected(old('computer_id') == $c->id)
                             >
-                                {{ $c->nama }} -
+                                {{ $c->nama }} - {{ $c->spesifikasi }} -
                                 Rp{{ number_format($c->harga_per_jam, 0, ',', '.') }}/jam
                                 ({{ ucfirst($c->status) }})
                             </option>

@@ -111,24 +111,52 @@
                     durasi penyewaan komputer.
                 </p>
 
-                <!-- Informasi diskon sesuai BookingController -->
-                <p>
-                    <strong style="color: var(--success);">
-                        3-4 jam: Diskon 10%
-                    </strong>
-                </p>
-
-                <p>
-                    <strong style="color: var(--success);">
-                        5-12 jam: Diskon 20%
-                    </strong>
-                </p>
+                <!-- Tombol untuk memunculkan popup promo -->
+                <button type="button" class="btn-primary"
+                        onclick="document.getElementById('popup-promo').showModal()">
+                    Lihat Promo
+                </button>
 
             </div>
 
         </div>
 
     </div>
+
+    <!-- Popup promo dan diskon -->
+    <dialog id="popup-promo"
+            style="background: var(--card); color: var(--text); border: 1px solid var(--primary); border-radius: 16px; padding: 28px; width: 90%; max-width: 420px;">
+
+        <h2 style="margin-top: 0; text-align: center;">🎉 Promo WarnetKu</h2>
+
+        <div class="alert-success">
+            <strong>3-4 jam: Diskon 10%</strong><br>
+            Contoh 3 jam: <s>Rp15.000</s> jadi Rp13.500
+        </div>
+
+        <div class="alert-success">
+            <strong>5-12 jam: Diskon 20%</strong><br>
+            Contoh 5 jam: <s>Rp25.000</s> jadi Rp20.000
+        </div>
+
+        <p style="color: var(--text-secondary); font-size: 13px;">
+            Contoh memakai harga Rp5.000 per jam.
+        </p>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+
+            <!-- Tombol tutup popup -->
+            <form method="dialog">
+                <button class="btn-logout">Tutup</button>
+            </form>
+
+            <a href="{{ route('booking.create') }}" class="btn-primary">
+                Pesan Sekarang
+            </a>
+
+        </div>
+
+    </dialog>
 
     <!-- Bagian bawah website -->
     <footer class="footer">
